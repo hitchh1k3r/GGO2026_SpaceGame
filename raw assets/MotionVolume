@@ -1,0 +1,22 @@
+import bpy, math
+
+obj = bpy.context.active_object
+steps = 20          # more = smoother volume
+radius = 150.0        # your path radius
+center = obj.location.copy()
+sweep_color = (1.0, 0.1, 0.1, 1.0)   # red; use (0.1, 0.4, 1.0, 1.0) for blue
+name = "MotionVolume_Red"
+
+coll = bpy.data.collections.new(name)
+bpy.context.scene.collection.children.link(coll)
+
+for i in range(steps):
+    t = i / steps * 2 * math.pi
+    copy = obj.copy()
+    copy.data = obj.data
+    copy.location = (center.x + radius * math.cos(t),
+                     center.y + radius * math.sin(t),
+                     center.z)
+    copy.display_type = 'WIRE'
+    copy.color = sweep_color
+    coll.objects.link(copy)
